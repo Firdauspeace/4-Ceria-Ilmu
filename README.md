@@ -4,6 +4,8 @@ Game kuiz 3D untuk kanak-kanak, dibina dengan [three.js](https://threejs.org). A
 
 Boleh dimainkan di fon (tegak atau baring), tablet dan PC.
 
+**Main sekarang:** https://firdauspeace.github.io/4-Ceria-Ilmu/
+
 ## Cara main
 
 Game ini fail statik sahaja. Jalankan pelayan web tempatan dalam folder `game`:
