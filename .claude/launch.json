@@ -1,0 +1,1 @@
+﻿{"version":"0.0.1","configurations":[{"name":"taman-ilmu","runtimeExecutable":"python","runtimeArgs":["-m","http.server","5178","--directory","game"],"port":5178}]}
