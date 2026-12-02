@@ -16,6 +16,17 @@ Kemudian buka http://localhost:5178 dalam browser.
 
 Membuka `index.html` terus dari fail (`file://`) tidak akan berfungsi, kerana browser menyekat modul JavaScript tanpa pelayan.
 
+## Pasang sebagai app
+
+Game ini ialah Progressive Web App (PWA). Selepas dipasang, ia keluar sebagai ikon di skrin utama, dibuka skrin penuh dan boleh dimainkan tanpa internet.
+
+- **Android / Chrome / Edge (PC):** tekan butang **📲 Pasang App** di skrin tajuk, atau menu browser → *Install app* / *Add to Home screen*.
+- **iPhone / iPad:** buka dalam Safari, tekan **Kongsi** → **Add to Home Screen**.
+
+Pemasangan hanya berfungsi bila game dibuka melalui HTTPS (contohnya GitHub Pages) atau `localhost`.
+
+Bila mana-mana fail game diubah, naikkan `VERSION` dalam `game/sw.js` (contoh `v1` → `v2`) supaya app yang sudah dipasang memuat fail baru.
+
 ## Isi kandungan
 
 | Subjek | Soalan |
@@ -39,6 +50,9 @@ Soalan tidak berulang sehingga semua 50 soalan dalam subjek itu sudah dimainkan.
 - `game/index.html`: keseluruhan game (HTML, CSS, JavaScript)
 - `game/three.module.min.js`: three.js r170
 - `game/RoundedBoxGeometry.js`: tambahan three.js untuk blok bucu bulat
+- `game/manifest.webmanifest`: nama, warna dan ikon app
+- `game/sw.js`: service worker yang menyimpan fail game untuk main offline
+- `game/icons/`: ikon app (192, 512, maskable, Apple, favicon)
 
 Bunyi dan muzik latar dijana terus dengan Web Audio, jadi tiada fail audio. Fon Fredoka dimuat dari Google Fonts (perlukan internet; tanpa internet, fon biasa digunakan).
 

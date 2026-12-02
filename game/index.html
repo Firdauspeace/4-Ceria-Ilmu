@@ -1,6 +1,15 @@
 ﻿<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>4 Ceria Ilmu</title>
+<meta name="description" content="Game kuiz 3D untuk kanak-kanak: Matematik, English, Bahasa Melayu dan Jawi & Islamik.">
+<meta name="theme-color" content="#60c8ff">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="4 Ceria Ilmu">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
@@ -14,7 +23,7 @@
   button { font-family: var(--font); }
 
   /* top bar */
-  #topbar { top: 12px; left: 12px; right: 12px; display: flex; align-items: center; gap: 10px; }
+  #topbar { top: calc(12px + env(safe-area-inset-top)); left: calc(12px + env(safe-area-inset-left)); right: calc(12px + env(safe-area-inset-right)); display: flex; align-items: center; gap: 10px; }
   #topbar .spacer { flex: 1; }
   .pill { pointer-events: auto; background: #fff; border-radius: 999px; padding: 8px 16px; font-weight: 700; font-size: 20px;
     box-shadow: 0 4px 0 rgba(60, 30, 120, .18); display: flex; align-items: center; gap: 6px; color: #33264d; border: 3px solid #ffd54a; }
@@ -25,7 +34,7 @@
   button.pill.off { opacity: .45; filter: grayscale(1); }
 
   /* question bar */
-  #qbar { top: 70px; left: 50%; transform: translateX(-50%); width: min(94vw, 780px); background: #fff; border-radius: 26px;
+  #qbar { top: calc(70px + env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); width: min(94vw, 780px); background: #fff; border-radius: 26px;
     padding: 10px 14px; display: flex; align-items: center; gap: 12px; border: 5px solid var(--subj);
     box-shadow: 0 6px 0 rgba(60, 30, 120, .18); }
   #speakBtn { pointer-events: auto; flex: none; width: 54px; height: 54px; border-radius: 50%; border: none; background: var(--subj);
@@ -34,7 +43,7 @@
   #qtext { flex: 1; font-size: clamp(20px, 3.6vw, 34px); font-weight: 700; line-height: 1.15; text-align: center; }
   #subjTag { position: absolute; top: -16px; left: 22px; background: var(--subj); color: #fff; font-size: 14px; font-weight: 700;
     padding: 3px 12px; border-radius: 999px; letter-spacing: 1px; }
-  #dots { top: 152px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; }
+  #dots { top: calc(152px + env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); display: flex; gap: 8px; }
   #dots i { width: 16px; height: 16px; border-radius: 50%; background: rgba(255,255,255,.7); border: 3px solid #fff; display: block; }
   #dots i.on { background: var(--subj); }
   #dots i.done { background: #ffd23f; }
@@ -75,6 +84,11 @@
   .big:active { transform: translateY(5px); box-shadow: 0 2px 0 #d9730d; }
   .big.alt { background: linear-gradient(#5cc8ff, #3d8bff); box-shadow: 0 7px 0 #2560c4, 0 12px 20px rgba(0,0,0,.2); text-shadow: 0 3px 0 #2560c4; animation: none; }
   @keyframes pulse { 50% { transform: scale(1.05); } }
+  .install { margin-top: 18px; font-size: clamp(16px, 2.6vw, 20px); font-weight: 700; padding: 9px 22px; border-radius: 999px; cursor: pointer;
+    background: #fff; color: #3d8bff; border: 3px solid #3d8bff; box-shadow: 0 4px 0 #2560c4; }
+  .install:active { transform: translateY(3px); box-shadow: 0 1px 0 #2560c4; }
+  .iosHint { margin-top: 16px; max-width: 340px; text-align: center; background: rgba(255,255,255,.92); border-radius: 18px; padding: 8px 16px;
+    font-size: 15px; font-weight: 600; color: #33264d; box-shadow: 0 4px 0 rgba(60,30,120,.18); }
 
   #result { background: rgba(40, 20, 90, .35); }
   .card { background: #fff; border-radius: 34px; padding: 26px 30px 30px; text-align: center; border: 6px solid var(--subj);
@@ -121,7 +135,31 @@
     <div class="chip" style="--c:#a35cff">🌙 Jawi &amp; Islamik</div>
   </div>
   <button class="big" id="playBtn">▶ MAIN!</button>
+  <button class="install hidden" id="installBtn">📲 Pasang App</button>
+  <div class="iosHint hidden" id="iosHint">📲 Nak pasang? Tekan butang <b>Kongsi</b> di Safari, kemudian pilih <b>Add to Home Screen</b>.</div>
 </div>
+<script>
+// Installable app: offline cache and the "Pasang App" button (classic script, separate from the game module).
+(() => {
+  const btn = document.getElementById('installBtn'), hint = document.getElementById('iosHint');
+  const standalone = matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches || navigator.standalone === true;
+  if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+    addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+  }
+  if (standalone) return;
+  let deferred = null;
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; btn.classList.remove('hidden'); });
+  btn.addEventListener('click', async () => {
+    if (!deferred) return;
+    deferred.prompt();
+    await deferred.userChoice.catch(() => {});
+    deferred = null; btn.classList.add('hidden');
+  });
+  addEventListener('appinstalled', () => { deferred = null; btn.classList.add('hidden'); });
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (ios) hint.classList.remove('hidden');
+})();
+</script>
 
 <div id="result" class="ui screen hidden">
   <div class="card">
